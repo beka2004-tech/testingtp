@@ -1,0 +1,45 @@
+
+# docker image with Maven
+
+# use the same image for all jobs
+
+# Java 25 nécessaire à partir du TP4 (Spring Boot 4)
+
+image: maven:3-eclipse-temurin-25-alpine
+
+ 
+
+variables:
+
+  TP_DIR: "tp4/trains-customers"
+
+  WAR_NAME: "trains-customers-0.0.1-SNAPSHOT.war"
+
+  DEPLOY_NAME: "v2.war"
+
+  VM_HOST: "192.168.75.124"
+
+ 
+
+deploy:
+
+  only:
+
+    - main
+
+  before_script:
+
+    - ci/setup-mvn-proxy.sh
+
+    - chmod 400 $CI_SSH_KEY
+
+    - apk add openssh-client
+
+  script:
+
+    - cd $CI_PROJECT_DIR/$TP_DIR
+
+    - mvn clean package
+
+    - scp -o StrictHostKeyChecking=no -i $CI_SSH_KEY target/$WAR_NAME gitlabci@$VM_HOST:/opt/tomcat/webapps/$DEPLOY_NAME
+

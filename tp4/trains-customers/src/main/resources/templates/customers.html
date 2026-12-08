@@ -1,0 +1,85 @@
+
+<!DOCTYPE HTML>
+
+<html lang="fr" xmlns:th=http://www.thymeleaf.org>
+
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+    <title>Trains customers - Liste des clients</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+
+ 
+
+<header>
+
+    <h1 class="header-titre">Fast Train - Gestion des clients</h1>
+
+</header>
+
+ 
+
+<div class="wrapper">
+
+    <aside class="menu">
+
+        <h2>Menu</h2>
+
+        <div>
+
+            <a href="../customers/reload">Voir le client connecté</a>
+
+            <br>
+
+            <a href="../index.html">Retour à la page d'accueil</a>
+
+        </div>
+
+    </aside>
+
+ 
+
+    <article class="contenu">
+
+        <h2>Liste des clients</h2>
+
+        <table th:if="${customers != null and !customers.isEmpty()}">
+
+            <thead>
+
+                <tr><th>Login</th><th>Nom</th></tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr th:each="c : ${customers}">
+
+                    <td th:text="${c.login}"></td>
+
+                    <td th:text="${c.name}"></td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <p th:if="${customers == null or customers.isEmpty()}">Aucun client enregistré.</p>
+
+    </article>
+
+</div>
+
+ 
+
+</body>
+
+</html>
+

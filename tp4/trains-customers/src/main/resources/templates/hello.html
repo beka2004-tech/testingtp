@@ -1,0 +1,127 @@
+
+<!DOCTYPE HTML>
+
+<html lang="fr" xmlns:th=http://www.thymeleaf.org>
+
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+    <title>Trains customers</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+
+ 
+
+<header>
+
+    <h1 class="header-titre">Fast Train - Gestion des clients</h1>
+
+    <p class="header-user"><strong>
+
+        <span th:if="${customer != null}" th:text="|Bonjour, ${customer.name} !|"></span>
+
+        <span th:unless="${customer != null}">Bonjour, visiteur !</span>
+
+    </strong></p>
+
+</header>
+
+ 
+
+<div class="wrapper">
+
+    <aside class="menu">
+
+        <h2>Menu</h2>
+
+        <div>
+
+            <a href="reload">Voir le client connecté</a> (nécessite une session)
+
+            <br>
+
+            <a href="javascript:updateName()">Modifier le nom</a> <input id="newName">
+
+            <br>
+
+            <a href="javascript:sayHelloTo()">Dire bonjour au client</a> <input id="other">
+
+            <br>
+
+            <th:block th:if="${isAdmin}">
+
+                <a href="../admin/listAllCustomers">Lister les clients</a>
+
+                <br>
+
+            </th:block>
+
+            <a href="deco">Se d&eacute;connecter</a> (todo)
+
+            <br>
+
+            <a href="../index.html">Retour à la page d'accueil</a>
+
+        </div>
+
+    </aside>
+
+ 
+
+    <article class="contenu">
+
+        <div th:if="${customer != null}">
+
+            <h2>Client</h2>
+
+            <p>Login : <span th:text="${customer.login}"></span></p>
+
+            <p>Nom : <span th:text="${customer.name}"></span></p>
+
+        </div>
+
+        <p th:unless="${customer != null}">Aucun client à afficher.</p>
+
+    </article>
+
+</div>
+
+ 
+
+<footer>
+
+    <div>Licence : <a rel="license" href=https://creativecommons.org/licenses/by-nc-sa/3.0/fr/><img
+
+            alt="Licence Creative Commons" style="border-width:0; vertical-align:middle;"
+
+            src=https://i.creativecommons.org/l/by-nc-sa/3.0/fr/88x31.png/></a></div>
+
+</footer>
+
+ 
+
+<script>
+
+    function updateName() {
+
+        window.location = "update?name=" + document.getElementById("newName").value;
+
+    }
+
+    function sayHelloTo() {
+
+        window.location = "hello?name=" + document.getElementById("other").value;
+
+    }
+
+</script>
+
+</body>
+
+</html>
+
